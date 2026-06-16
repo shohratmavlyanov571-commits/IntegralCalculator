@@ -1,0 +1,47 @@
+﻿<Window x:Class="IntegralCalculator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Вычисление интеграла (Метод трапеций)" Height="450" Width="600">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0" Margin="0,0,10,0">
+            <TextBlock Text="Ввод данных" FontWeight="Bold" FontSize="16" Margin="0,0,0,10"/>
+
+            <TextBlock Text="Интегрируемая функция: f(x) = x²" FontWeight="Bold" Foreground="DarkBlue" Margin="0,0,0,15"/>
+
+            <TextBlock Text="Нижний предел (a):"/>
+            <TextBox Text="{Binding LowerLimit, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10"/>
+
+            <TextBlock Text="Верхний предел (b):"/>
+            <TextBox Text="{Binding UpperLimit, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10"/>
+
+            <TextBlock Text="Количество шагов (n):"/>
+            <TextBox Text="{Binding Steps, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10"/>
+
+            <Button Content="Вычислить" Command="{Binding CalculateCommand}" Padding="5" Margin="0,10,0,10"/>
+
+            <TextBlock Text="Результат:" FontWeight="Bold" Margin="0,10,0,5"/>
+            <TextBox Text="{Binding Result, Mode=OneWay}" IsReadOnly="True" FontWeight="Bold" FontSize="14"/>
+        </StackPanel>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <TextBlock Text="История вычислений (БД)" FontWeight="Bold" FontSize="16" Margin="0,0,0,10" Grid.Row="0"/>
+            <DataGrid Grid.Row="1" ItemsSource="{Binding History}" AutoGenerateColumns="False" IsReadOnly="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Нижний" Binding="{Binding LowerLimit}"/>
+                    <DataGridTextColumn Header="Верхний" Binding="{Binding UpperLimit}"/>
+                    <DataGridTextColumn Header="Результат" Binding="{Binding Result, StringFormat=F4}"/>
+                    <DataGridTextColumn Header="Дата" Binding="{Binding CalculationDate, StringFormat=g}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </Grid>
+</Window>
